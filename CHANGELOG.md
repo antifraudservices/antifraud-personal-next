@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- Link completed agreements to the authorized offline download from My agreements.
+
 - Add private invoice and document filing with exact upload, linked original
   retrieval, accounting access and withdrawal.
 - Verify issuer and recipient evidence, approve addressed delivery and
