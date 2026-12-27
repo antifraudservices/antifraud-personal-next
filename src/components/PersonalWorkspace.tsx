@@ -1,6 +1,11 @@
 'use client'
 import { useState } from 'react'
-import { NeutralWorkspace, SectorPortalShell, TrustVerificationWorkspace, type PortalEnvironment, type SectorPortalNavigationItem, type TrustVerificationKind } from 'antifraud-portal-components-react'
+import { DocumentSectionPanel, FulfillmentApprovalPanel, NeutralWorkspace, SectorPortalShell, TrustVerificationWorkspace, type PortalEnvironment, type SectorPortalNavigationItem, type TrustVerificationKind } from 'antifraud-portal-components-react'
+import { InvoiceIntakeForm } from './InvoiceIntakeForm'
+import { AgreementApprovalWorkspace } from './AgreementApprovalWorkspace'
+import { createFulfillmentApprovalClient } from 'antifraud-sdk-node-ts/fulfillment-approval-browser'
+import { createDocumentSectionPortalClient } from 'antifraud-sdk-node-ts/document-section-browser'
+import { EducationBookletWorkspace } from './EducationBookletWorkspace'
 import { PortalHeader } from 'uhc-portal-components-react'
 import type { PersonalPortalProfile } from '../config/portal-profile'
 
@@ -11,6 +16,9 @@ const NAVIGATION: readonly SectorPortalNavigationItem[] = Object.freeze([
   {id: 'contacts', label: 'Contacts & permissions'}, {id: 'devices', label: 'Devices & mobility'},
 ])
 type PersonalView = typeof NAVIGATION[number]['id']
+
+const fulfillment = createFulfillmentApprovalClient((input, init) => fetch(input, init), '/api/documents/fulfillment')
+const sectionActions = createDocumentSectionPortalClient((input, init) => fetch(input, init), '/api/documents/sections')
 
 export function PersonalWorkspace({environment, profile}: Readonly<{environment: {active: PortalEnvironment; testNetworkEnabled: boolean; productionEnabled: boolean}; profile: PersonalPortalProfile}>) {
   const [view, setView] = useState<PersonalView>('cards')
@@ -24,7 +32,7 @@ export function PersonalWorkspace({environment, profile}: Readonly<{environment:
     {view === 'marketplace' ? <NeutralWorkspace title="Marketplace" description="Discover verified organizations, their public Services and Products. Discovery never grants access to private evidence."/> : null}
     {view === 'learn' ? <NeutralWorkspace title="Learn" description="Plain-language guidance for verification, permissions and responsible disclosure."/> : null}
     {view === 'identity' ? <NeutralWorkspace title="Identity" description="Manage identity references and presentation requests without exposing source credentials."/> : null}
-    {view === 'documents' ? <NeutralWorkspace title="Documents" description="Review documents received from trusted providers and their verification status."/> : null}
+    {view === 'documents' ? <NeutralWorkspace title="Documents" description="Add an original PDF or XML invoice."><InvoiceIntakeForm/><DocumentSectionPanel actions={sectionActions}/><FulfillmentApprovalPanel actions={fulfillment}/><AgreementApprovalWorkspace/><EducationBookletWorkspace/></NeutralWorkspace> : null}
     {view === 'services' ? <NeutralWorkspace title="Services" description="View services you use and requests addressed to their providers."/> : null}
     {view === 'communications' ? <NeutralWorkspace title="Communications" description="Secure conversations associated with an exact request or service context."/> : null}
     {view === 'contacts' ? <NeutralWorkspace title="Contacts & permissions" description="Control contact relationships and purpose-bound access permissions."/> : null}

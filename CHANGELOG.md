@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- Add private invoice and document filing with exact upload, linked original
+  retrieval, accounting access and withdrawal.
+- Verify issuer and recipient evidence, approve addressed delivery and
+  agreement requests, and export selected education credentials.
+
 - Add the full neutral Personal workspace, separating Trust verification from
   Marketplace discovery and replacing the former Emergency concept.
 - Add trusted-server white-label profiles for legal services, accounting,

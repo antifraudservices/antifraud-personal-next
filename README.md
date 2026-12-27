@@ -7,6 +7,11 @@ This application is separate from both the organization-controller portal and
 the professional employee portal. It never inherits organization-controller,
 employee, reviewer or issuer authority.
 
+## Use cases and external integrations
+
+- [Use-case catalog](USE_CASES.md)
+- [Provider status and sandbox enrollment](docs/EXTERNAL_INTEGRATIONS.md)
+
 ## Intended scope
 
 - preserve the complete neutral Personal information architecture: Cards,
