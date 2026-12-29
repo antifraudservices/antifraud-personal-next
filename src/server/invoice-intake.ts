@@ -1,4 +1,4 @@
-import {invoiceArtifactReference as artifactReference, readInvoiceIndexEntry as indexEntry, readProofDownloadQuery, uploadInvoiceOriginal} from 'antifraud-sdk-node-ts'
+import {invoiceArtifactReference as artifactReference, readInvoiceIndexEntry as indexEntry, readProofDownloadQuery, uploadInvoiceOriginal, serveRegisteredIndexedInvoiceRead, type RegisteredInvoiceCommunication} from 'antifraud-sdk-node-ts'
 
 type DocumentConnection = Readonly<{reference: string; label: string}>
 type SettlementSelection = Readonly<{invoiceReference: string; invoiceVersion: string}>
@@ -14,6 +14,7 @@ type InvoiceIntakeConfiguration = Readonly<{
   portalOrigin: string
   gatewayEndpoint: string
   resolveSession(cookie: string): Promise<DocumentSession | undefined>
+  resolveInvoiceCommunication?(cookie: string, token: string): Promise<RegisteredInvoiceCommunication | undefined>
   allowLoopbackTest?: boolean
   fetch?: typeof fetch
 }>
@@ -62,12 +63,24 @@ export function createInvoiceIntakeRoute(config: InvoiceIntakeConfiguration) {
     const {gatewayAccessToken: accessToken} = session
     const url = new URL(request.url)
     if (reading) {
+      const resolver = config.resolveInvoiceCommunication
+      const refresh = () => config.resolveSession(cookie)
+      const registered = resolver && ((query: URLSearchParams) => serveRegisteredIndexedInvoiceRead(query, {
+        gatewayEndpoint: endpoint.origin, session, refreshSession: refresh, fetch: upstream,
+        resolveInvoiceCommunication: () => resolver(cookie, accessToken), allowLoopbackTest: config.allowLoopbackTest === true,
+      }))
+      if (registered && ['verifyFor', 'verifiedOriginalFor', 'checkoutReceiptFor'].some(name => url.searchParams.has(name))) {
+        return registered(url.searchParams)
+      }
+      const readProof = (artifactId: string) => registered
+        ? registered(new URLSearchParams({verifyFor: artifactId}))
+        : readInvoiceProofFor(artifactId, endpoint, accessToken, upstream)
+
       if (url.search === '?providers=1') return reply({providers: eligibleConnections(session.documentProviders)}, 200)
       if (url.search === '?accountants=1') return reply({recipients: eligibleConnections(session.documentRecipients)}, 200)
       if (url.searchParams.has('offlineFor')) return downloadOfflineInvoice(url, endpoint, accessToken, upstream)
       if (url.searchParams.has('verifyFor')) return readInvoiceProof(url, endpoint, accessToken, upstream)
-      if (url.searchParams.has('settlementFor')) return readInvoiceSettlement(url, session, endpoint, upstream,
-        () => config.resolveSession(cookie))
+      if (url.searchParams.has('settlementFor')) return readInvoiceSettlement(url, session, readProof, refresh)
       if (url.searchParams.has('shareFor')) return readInvoiceSharing(url, session, endpoint, upstream)
       return readInvoiceIndex(url, endpoint, accessToken, upstream)
     }
@@ -266,7 +279,8 @@ async function readInvoiceProofFor(artifactId: string, endpoint: URL, token: str
 }
 
 async function readInvoiceSettlement(
-  url: URL, session: DocumentSession, endpoint: URL, upstream: typeof fetch, refresh: () => Promise<DocumentSession | undefined>,
+  url: URL, session: DocumentSession, readProof: (artifactId: string) => Promise<Response>,
+  refresh: () => Promise<DocumentSession | undefined>,
 ): Promise<Response> {
   const artifactId = url.searchParams.get('settlementFor')
   if (!artifactId || !artifactReference.test(artifactId) || url.searchParams.size !== 1) {
@@ -275,7 +289,7 @@ async function readInvoiceSettlement(
   const unavailable = () => reply({error: 'Payment status is unavailable.'}, 404)
   if (!session.readInvoiceSettlement) return unavailable()
   try {
-    const proof = await readInvoiceProofFor(artifactId, endpoint, session.gatewayAccessToken, upstream)
+    const proof = await readProof(artifactId)
     if (!proof.ok) return unavailable()
     const {status, invoiceReference, manifestVersion} = await proof.json()
     if (status !== 'verified') return unavailable()

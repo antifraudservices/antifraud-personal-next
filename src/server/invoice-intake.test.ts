@@ -1,4 +1,5 @@
 // Flow contract: An offline download streams only the exact package authorized by the Gateway. The same-origin browser submits only PDF or XML bytes. The server resolves the current session, invokes the released SDK with its scoped credential, and confirms exact authorized readback before reporting success. Printable annex downloads preserve the supported paper choice and reject invalid combinations.
+// A configured registered invoice read fails closed when session custody is unavailable.
 // @vitest-environment node
 import {createHash} from 'node:crypto'
 import {describe, expect, it, vi} from 'vitest'
@@ -323,4 +324,19 @@ it('loads only the settlement bound to the verified original and withholds resul
   expect((await get('settlementFor=' + artifactId)).status).toBe(404)
   readInvoiceSettlement.mockImplementationOnce(async () => {active = false; return summary})
   expect((await get('settlementFor=' + artifactId)).status).toBe(404)
+})
+
+it('never falls back to direct Gateway GET when the registered invoice custody is unavailable', async () => {
+  const resolveInvoiceCommunication = vi.fn(async () => undefined)
+  const fetch = vi.fn<typeof globalThis.fetch>()
+  const route = createInvoiceIntakeRoute({portalOrigin: portal, gatewayEndpoint: gateway, fetch,
+    resolveSession: async () => responseStatus(), resolveInvoiceCommunication})
+  const {buildSha3_384EvidenceContentIdFromDigest} = await import('antifraud-data-utils-ts')
+  const artifactId = buildSha3_384EvidenceContentIdFromDigest(createHash('sha3-384').update(bytes).digest())
+  const response = await route(new Request(portal + '/api/documents/intake?verifyFor=' + artifactId, {
+    headers: {'sec-fetch-site': 'same-origin', cookie: 'session=opaque'},
+  }))
+  expect(response.status).toBe(404)
+  expect(resolveInvoiceCommunication).toHaveBeenCalledWith('session=opaque', session)
+  expect(fetch).not.toHaveBeenCalled()
 })
