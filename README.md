@@ -7,6 +7,11 @@ This application is separate from both the organization-controller portal and
 the professional employee portal. It never inherits organization-controller,
 employee, reviewer or issuer authority.
 
+## Use cases and external integrations
+
+- [Use-case catalog](USE_CASES.md)
+- [Provider status and sandbox enrollment](docs/EXTERNAL_INTEGRATIONS.md)
+
 ## Intended scope
 
 - preserve the complete neutral Personal information architecture: Cards,
@@ -122,6 +127,16 @@ preserve popup-compatible headers. Follow the exact
 [Beta Firebase authentication handoff](docs/BETA_FIREBASE_AUTH.md).
 
 Implementation is tracked in [Demo environment issue #2](https://github.com/antifraudservices/antifraud-personal-next/issues/2).
+
+## Invoice payment status
+
+In Documents, verify an original's issuer proof and select **View payment
+status**. The server resolves the invoice reference and version from that
+verified proof. The current document session can supply the protected
+Antifraud Node SDK settlement reader through `readInvoiceSettlement`.
+The portal displays the clinic balance and any separate reimbursement
+balance. The scope, receipt verification and reconciliation stay with the
+Gateway and its configured providers.
 
 ## Status
 

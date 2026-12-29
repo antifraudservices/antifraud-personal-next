@@ -6,6 +6,31 @@ All notable changes to this project are documented here.
 
 - Describe reusable portal handlers and how Antifraud Communication batches and DIDComm attachments map at the HL7 FHIR boundary, including the iCalendar appointment example.
 
+- Show the clinic and reimbursement balances from the authorized settlement of a verified invoice original. Clear prior balances whenever the lookup is refreshed or denied.
+
+- Pin the published Antifraud Node SDK and shared portal components at 0.6.0 for the governed document workspace.
+- Offer A4 and US Letter downloads for printable invoice, agreement and education signature annexes.
+- Accept invoice PDF uploads up to 2 MiB and retain the 700 KiB XML limit.
+
+- Download the private printable signature annex for selected education credentials.
+
+- Allow an authorized filing owner to send invitations for an approved agreement version.
+
+- Link the protected printable agreement annex from an eligible completed agreement.
+
+- Download the printable signature annex from the saved invoice proof panel.
+
+- Show safe storage limit and file safety feedback from shared invoice upload handling.
+
+- Open, authorize and withdraw future invoice access from the saved invoice accounting panel.
+
+- Link completed agreements to the authorized offline download from My agreements.
+
+- Add private invoice and document filing with exact upload, linked original
+  retrieval, accounting access and withdrawal.
+- Verify issuer and recipient evidence, approve addressed delivery and
+  agreement requests, and export selected education credentials.
+
 - Add the full neutral Personal workspace, separating Trust verification from
   Marketplace discovery and replacing the former Emergency concept.
 - Add trusted-server white-label profiles for legal services, accounting,
