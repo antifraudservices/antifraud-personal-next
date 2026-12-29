@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- Load the saved invoice list and its next page through the registered SDK when server-side custody is configured.
+
 - Align the README with the Gateway attachment contract and document the reviewed training and employment handoff.
 
 - Serve registered, version-pinned invoice proof and original downloads through the shared portal handler.
