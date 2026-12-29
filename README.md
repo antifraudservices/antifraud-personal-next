@@ -35,15 +35,21 @@ qualification or other data access.
 
 ## Encrypted communications and document signatures
 
-The personal inbox receives the same governed Communication collection or
-batch used by professional portals. Its protected business attachment is not a
-clinical Bundle: it is a JSON:API primary document containing one or more
-Schema.org `DigitalDocument` and `MediaObject` resources. One Communication may
-carry or reference one immutable manifest covering one or several files.
-PDF, Excel, Word, image, video and other governed bytes travel separately in
-DIDComm `attachments[]`, inline under the governed limit or through protected
-`links + hash`. They are never FHIR `DocumentReference` resources.
-Implementation is tracked in [GitHub issue #1](https://github.com/antifraudservices/antifraud-personal-next/issues/1).
+The encrypted DIDComm message carries a JSON:API primary document in its
+body. Its `data[]` contains the ordered Communications. Each Communication
+can carry text and bind its own files by ID. Original file bytes or their
+protected locators with digest travel in the DIDComm message's top-level
+`attachments[]`. Schema.org `DigitalDocument` and `MediaObject` describe
+the indexed original. A separate attachment can carry the requested index
+operations. The browser uses its backend for frontend (BFF) and the private
+Gateway exchange uses encrypted HTTPS POST.
+
+In the SOS clinical profile, a FHIR batch Bundle carries the Communications.
+The field `Communication.payload.contentAttachment` carries an inner FHIR Bundle. For an iCalendar appointment, the inner Bundle
+carries the `Appointment` and the related `DocumentReference` with the
+`.ics` file. The shared server-side compatibility adapter is the proposed
+place to translate between these containers while preserving authorized
+originals. See the [attachment use case and acceptance status](docs/ATTACHMENT_USE_CASE.md).
 
 The personal device registers separate public keys through Dynamic Client
 Registration: ML-KEM-768 for communication encryption and, when required by

@@ -18,6 +18,7 @@ external integration pilots are scoped to Canada and the United States. See
 | AFE-09 | Receive and review a delivery or service acceptance | Review the goods received or service completed before acknowledging receipt. Keep copies of the acceptance record and any related invoice. | Planned |
 | AFE-10 | Sign a document version as an individual | Approve the exact contract version and add a separate proof without changing the file or replacing another signer's proof. | Planned |
 | AFE-11 | Verify an invoice, agreement or education credential offline | Reopen the saved original or import a local file, scan the proof annex and verify the version and issuer against the available trust snapshot. | Planned on mobile, proof lab exists |
+| AFE-12 | Receive and present reviewed workforce credentials | An employee acquires the authorized training credential in their enrolled personal wallet and can present only the requested claims. A separate employment credential can later attest to an active or ended relationship. | Booklet and offer eligibility tested locally. Wallet acquisition, presentation and employment history require composed acceptance. |
 
 ## Acceptance and authority
 
@@ -69,3 +70,29 @@ approved order reference. The recipient finds the request in the acceptance
 inbox, downloads the exact original and confirms acceptance with the
 enrolled wallet. The Gateway stores the acceptance for that version, which
 a later invoice can reference.
+
+## Receive reviewed training and employment evidence
+
+The employee opens an offer from their employer or the authorized issuer and
+redeems it from their enrolled wallet. The trusted holder binding resolves
+the employer-scoped employee record to the person's Individual Organization
+and the approved wallet key. An email address or telephone number is for
+contact and sign-in. The employer's verified identity evidence supports the
+binding without disclosing the underlying identity document to a verifier.
+
+Documents already provides the Education booklet for authorized credential
+versions. The target flow uses OpenID for Verifiable Credential Issuance
+(OpenID4VCI) for wallet acquisition and OpenID for Verifiable Presentations
+(OpenID4VP) for a verifier's request. Confirm the subject, issuer, exact
+reviewed version and bound key through the actual wallet and portal. Prove a
+different holder or unapproved key cannot redeem and that revocation removes
+access to the affected training evidence. Verify the two printed QR parts
+with the applicable Antifraud post-quantum proof and trust snapshot.
+
+An employer's signed statement about an employment period is a separate
+credential. For an active relationship it can attest to the start date and
+current status. For a former relationship it can attest to both dates. A
+holder should be able to show the organization and dates without sharing
+the underlying agreement, legal identifier or other unrelated records.
+Test a former employee and a corrected or revoked statement as separate
+cases. See the [Gateway acceptance and SP-17 scope](https://github.com/antifraudservices/antifraud-gw-node-ts/blob/main/docs/DOCUMENT_PRODUCT_ACCEPTANCE.md#employment-history-as-a-separate-credential).
