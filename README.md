@@ -128,6 +128,16 @@ preserve popup-compatible headers. Follow the exact
 
 Implementation is tracked in [Demo environment issue #2](https://github.com/antifraudservices/antifraud-personal-next/issues/2).
 
+## Invoice payment status
+
+In Documents, verify an original's issuer proof and select **View payment
+status**. The server resolves the invoice reference and version from that
+verified proof. The current document session can supply the protected
+Antifraud Node SDK settlement reader through `readInvoiceSettlement`.
+The portal displays the clinic balance and any separate reimbursement
+balance. The scope, receipt verification and reconciliation stay with the
+Gateway and its configured providers.
+
 ## Status
 
 The Next.js application now exposes the complete neutral Personal navigation,
