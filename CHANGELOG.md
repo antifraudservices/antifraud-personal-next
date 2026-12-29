@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- Pin the published Antifraud Node SDK 0.7.0 for exact invoice versions, receipts and registered verification.
+
 - Describe reusable portal handlers and how Antifraud Communication batches and DIDComm attachments map at the HL7 FHIR boundary, including the iCalendar appointment example.
 
 - Show the clinic and reimbursement balances from the authorized settlement of a verified invoice original. Clear prior balances whenever the lookup is refreshed or denied.
