@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- Describe reusable portal handlers and how Antifraud Communication batches and DIDComm attachments map at the HL7 FHIR boundary, including the iCalendar appointment example.
+
 - Add the full neutral Personal workspace, separating Trust verification from
   Marketplace discovery and replacing the former Emergency concept.
 - Add trusted-server white-label profiles for legal services, accounting,
