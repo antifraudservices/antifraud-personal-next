@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- Require registered encrypted Communication custody before enabling the hosted invoice intake and download routes.
+
 - Pin published Antifraud Node SDK 0.13.0 after local browser and ERPNext verification of the printable annex and offline package.
 
 - Download the exact companion verification package through the registered encrypted SDK.
