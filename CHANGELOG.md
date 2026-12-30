@@ -4,6 +4,18 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- Pin published Antifraud Node SDK 0.12.0 after the local registered invoice browser and ERPNext acceptance run.
+
+- Manage access to exact invoice originals through the registered encrypted SDK when the portal uses registered custody.
+
+- File provider invoice links against a previewed exact version through registered session custody.
+
+- Download the exact indexed invoice original through registered encrypted Communications, including originals that have no issuer proof.
+
+- File manual invoice originals through the encrypted SDK whenever the portal uses registered session custody.
+
+- Load the saved invoice list and its next page through the registered SDK when server-side custody is configured.
+
 - Align the README with the Gateway attachment contract and document the reviewed training and employment handoff.
 
 - Serve registered, version-pinned invoice proof and original downloads through the shared portal handler.
