@@ -82,7 +82,7 @@ export function createInvoiceIntakeRoute(config: InvoiceIntakeConfiguration) {
       if (url.searchParams.has('verifyFor')) return readInvoiceProof(url, endpoint, accessToken, upstream)
       if (url.searchParams.has('settlementFor')) return readInvoiceSettlement(url, session, readProof, refresh)
       if (url.searchParams.has('shareFor')) return readInvoiceSharing(url, session, endpoint, upstream)
-      if (registered && !url.searchParams.has('artifactId')) return registered(url.searchParams)
+      if (registered) return registered(url.searchParams)
       return readInvoiceIndex(url, endpoint, accessToken, upstream)
     }
 
