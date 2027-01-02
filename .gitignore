@@ -7,3 +7,4 @@ test-results/
 screenshots/
 snapshots/
 *.tsbuildinfo
+/private-document-authority.cjs
